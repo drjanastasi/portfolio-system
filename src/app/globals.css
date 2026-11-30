@@ -1,1 +1,78 @@
 @import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-canvas: #0a0f1c;
+  --color-surface: #111a2e;
+  --color-line: #24324f;
+  --color-accent: #5cc8ff;
+  --color-ink: #e6edf7;
+  --color-ink-muted: #8a94a6;
+
+  --radius-control: 999px;
+  --radius-card: 18px;
+
+  --text-caption: 1rem;
+  --text-label: 1.25rem;
+  --text-body: 1.5rem;
+  --text-lead: 2rem;
+  --text-heading: 2.25rem;
+  /* 96px на макеті 1440px, менше на вузьких екранах */
+  --text-display: clamp(2.25rem, 10.5vw, 6rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --tracking-lang: 0.06em;
+  --tracking-label: 0.14em;
+  --tracking-number: 4px;
+
+  --aspect-photo: 3 / 2;
+  --container-page: 90rem; /* 1440px */
+  --container-intro: 37.5rem; /* 600px */
+  --container-media: 35.75rem; /* 572px */
+
+  --shadow-photo: 0 0 28px rgb(92 200 255 / 0.17);
+  --drop-shadow-accent: 0 0 14px rgb(92 200 255 / 0.35);
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-display: var(--font-unbounded), sans-serif;
+}
+
+/* Дві колонки: заголовок зменшується разом з екраном, щоб фото вміщалося */
+@media (min-width: 80rem) {
+  :root {
+    --text-display: min(6.65vw, 6rem);
+  }
+}
+
+@utility border-control {
+  border: 1.5px solid var(--color-ink-muted);
+}
+
+/* Розмиті плями на фоні: позиції з макета */
+@utility glow-top {
+  position: absolute;
+  top: -470px;
+  right: -462px;
+}
+
+@utility glow-bottom {
+  position: absolute;
+  top: 439px;
+  left: -340px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
