@@ -1,44 +1,91 @@
 @import "tailwindcss";
 
+/* Єдине джерело токенів. Назви за роллю, а не за кольором. */
 @theme {
+  /* Кольори. Стандартну палітру Tailwind скинуто. */
   --color-*: initial;
-  --color-canvas: #0a0f1c;
-  --color-surface: #111a2e;
-  --color-line: #24324f;
-  --color-accent: #5cc8ff;
-  --color-ink: #e6edf7;
-  --color-ink-muted: #8a94a6;
+  --color-canvas: #0a0f1c; /* фон сторінки */
+  --color-surface: #111a2e; /* картки, бейдж, поля, кнопки без заливки */
+  --color-line: #24324f; /* тільки декоративні лінії та рамки карток */
+  --color-accent: #5cc8ff; /* головна дія, виділення, фокус */
+  --color-ink: #e6edf7; /* основний текст */
+  --color-ink-muted: #8a94a6; /* другорядний текст, межі полів і кнопок */
+  --color-danger: #ff6b6b; /* помилка */
 
-  --radius-control: 999px;
-  --radius-card: 18px;
+  /* Розміри тексту. Тут мобільні значення; десктопні нижче. */
+  --text-*: initial;
 
   --text-caption: 1rem;
-  --text-label: 1.25rem;
-  --text-body: 1.5rem;
-  --text-lead: 2rem;
-  --text-heading: 2.25rem;
-  /* 96px на макеті 1440px, менше на вузьких екранах */
+  --text-caption--line-height: 1.375;
+  --text-caption--font-weight: 500;
+
+  --text-body: 1.25rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-lead--font-weight: 400;
+
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.375;
+  --text-heading--font-weight: 600;
+
   --text-display: clamp(2.25rem, 10.5vw, 5.3333rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 700;
 
-  --tracking-lang: 0.06em;
-  --tracking-label: 0.14em;
-  --tracking-number: 4px;
+  --text-nav: 1.25rem;
+  --text-nav--line-height: 1.333;
+  --text-nav--font-weight: 500;
 
-  --aspect-photo: 3 / 2;
+  --text-button: 1.25rem;
+  --text-button--line-height: 1.333;
+  --text-button--font-weight: 600;
+
+  --text-index: 1.25rem;
+  --text-index--line-height: 1.25;
+  --text-index--letter-spacing: 4px;
+  --text-index--font-weight: 500;
+
+  /* Мітка «Selected work»: окремого розміру немає, лише трекінг */
+  --tracking-label: 0.14em;
+
+  /* Радіуси. Стандартні скинуто. */
+  --radius-*: initial;
+  --radius-control: 999px; /* кнопки, бейдж, поля */
+  --radius-card: 18px; /* картки, фото */
+
+  /* Пропорції картинок (ширина до висоти) */
+  --aspect-cover: 16 / 10; /* обкладинка роботи */
+  --aspect-portrait: 3 / 2; /* фото на першому екрані */
+
+  /* Ширини макета: лише для сторінок, не для компонентів */
   --container-page: 90rem; /* 1440px */
   --container-intro: 37.5rem; /* 600px */
   --container-media: 35.75rem; /* 572px */
 
+  /* Ефекти */
   --shadow-photo: 0 0 28px rgb(92 200 255 / 0.17);
   --drop-shadow-accent: 0 0 14px rgb(92 200 255 / 0.35);
 }
 
+/* Шрифти підключені через next/font у fonts.ts */
 @theme inline {
   --font-sans: var(--font-manrope), sans-serif;
   --font-display: var(--font-unbounded), sans-serif;
+}
+
+/* Десктопні розміри тексту */
+@media (min-width: 48rem) {
+  :root {
+    --text-lead: 1.5rem;
+    --text-heading: 2rem;
+    --text-nav: 1.5rem;
+    --text-button: 1.5rem;
+    --text-index: 1.5rem;
+  }
 }
 
 /* Дві колонки: заголовок зменшується разом з екраном, щоб фото вміщалося */
@@ -70,7 +117,7 @@
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    /* У макеті висота рядка Auto; 1.5 задано лише там, де вона є в макеті */
+    /* У макеті висота рядка Auto; розміри тексту задають свою */
     line-height: normal;
   }
 

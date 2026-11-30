@@ -1,6 +1,9 @@
 type WorkItemProps = {
+  /** Порядковий номер */
   number: string;
+  /** Назва проєкту */
   title: string;
+  /** Тип проєкту */
   meta: string;
 };
 
@@ -8,11 +11,11 @@ type WorkItemProps = {
 export function WorkItem({ number, title, meta }: WorkItemProps) {
   return (
     <li className="flex flex-wrap items-baseline gap-x-3 border-b border-line py-2">
-      <span className="font-display text-label font-medium tracking-number text-accent md:text-body">
+      <span className="font-display text-index text-accent">
         {number}
       </span>
-      <span className="text-body font-semibold md:text-lead">{title}</span>
-      <span className="text-caption font-medium text-ink-muted md:text-body">
+      <span className="text-heading">{title}</span>
+      <span className="text-nav text-ink-muted">
         {meta}
       </span>
     </li>

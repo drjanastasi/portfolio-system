@@ -1,0 +1,112 @@
+import {
+  ColorItem,
+  ColorPalette,
+  Meta,
+  Typeset,
+  Unstyled,
+} from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення живуть у блоці `@theme` у файлі `src/app/globals.css`. Ця сторінка лише показує їх.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="фон сторінки" colors={{ canvas: "var(--color-canvas)" }} />
+  <ColorItem title="surface" subtitle="картки, бейдж, кнопки без заливки" colors={{ surface: "var(--color-surface)" }} />
+  <ColorItem title="line" subtitle="декоративні лінії та рамки" colors={{ line: "var(--color-line)" }} />
+  <ColorItem title="accent" subtitle="головна дія, виділення, фокус" colors={{ accent: "var(--color-accent)" }} />
+  <ColorItem title="ink" subtitle="основний текст" colors={{ ink: "var(--color-ink)" }} />
+  <ColorItem title="ink-muted" subtitle="другорядний текст, межі кнопок" colors={{ "ink-muted": "var(--color-ink-muted)" }} />
+  <ColorItem title="danger" subtitle="помилка" colors={{ danger: "var(--color-danger)" }} />
+</ColorPalette>
+
+## Шрифти
+
+Кожен розмір уже містить висоту рядка й насиченість, а `display` та `index` ще й трекінг. Від ширини `md` частина розмірів стає більшою.
+
+Заголовок і номери: `font-display`.
+
+<Typeset
+  fontFamily="var(--font-unbounded)"
+  fontWeight={700}
+  fontSizes={["var(--text-index)", "var(--text-display)"]}
+  sampleText="Product Designer · Продуктовий дизайнер"
+/>
+
+Решта тексту: `font-sans`.
+
+<Typeset
+  fontFamily="var(--font-manrope)"
+  fontWeight={500}
+  fontSizes={[
+    "var(--text-caption)",
+    "var(--text-body)",
+    "var(--text-lead)",
+    "var(--text-heading)",
+    "var(--text-nav)",
+    "var(--text-button)",
+  ]}
+  sampleText="Product Designer · Продуктовий дизайнер"
+/>
+
+Так розміри виглядають разом з усіма своїми параметрами:
+
+<Unstyled>
+  <div className="flex flex-col gap-4 rounded-card bg-canvas p-6 font-sans text-ink">
+    <div className="text-caption">text-caption</div>
+    <div className="text-body">text-body</div>
+    <div className="text-lead">text-lead</div>
+    <div className="text-heading">text-heading</div>
+    <div className="text-nav">text-nav</div>
+    <div className="text-button">text-button</div>
+    <div className="font-display text-index text-accent">text-index 01</div>
+    <div className="font-display text-display">text-display</div>
+    <div className="text-caption font-bold tracking-label text-ink-muted uppercase">tracking-label</div>
+  </div>
+</Unstyled>
+
+## Радіуси
+
+<Unstyled>
+  <div className="flex flex-wrap gap-4 rounded-card bg-canvas p-6 font-sans text-caption text-ink">
+    <div className="rounded-control border border-line bg-surface px-6 py-4">rounded-control</div>
+    <div className="rounded-card border border-line bg-surface px-6 py-8">rounded-card</div>
+  </div>
+</Unstyled>
+
+## Пропорції картинок
+
+<Unstyled>
+  <div className="flex flex-col gap-4 rounded-card bg-canvas p-6 font-sans text-caption text-ink">
+    <div className="aspect-cover w-full max-w-intro rounded-card border border-line bg-surface p-4">aspect-cover</div>
+    <div className="aspect-portrait w-full max-w-intro rounded-card border border-line bg-surface p-4">aspect-portrait</div>
+    <div className="rounded-control border border-danger px-4 py-2 text-danger">danger: приклад помилки</div>
+  </div>
+</Unstyled>
+
+## Відступи
+
+Дозволені кроки. Число в назві класу показує крок.
+
+<Unstyled>
+  <div className="flex flex-wrap items-end gap-6 rounded-card bg-canvas p-6 font-sans text-caption text-ink">
+    <div className="flex flex-col items-center gap-2"><div className="size-2 bg-accent" />2</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-3 bg-accent" />3</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-4 bg-accent" />4</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-6 bg-accent" />6</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-8 bg-accent" />8</div>
+  </div>
+</Unstyled>
+
+## Ефекти
+
+<Unstyled>
+  <div className="flex flex-wrap gap-8 rounded-card bg-canvas p-8 font-sans text-caption">
+    <div className="rounded-card bg-surface p-6 text-ink shadow-photo">shadow-photo</div>
+    <div className="rounded-control bg-accent px-6 py-4 text-canvas drop-shadow-accent">drop-shadow-accent</div>
+  </div>
+</Unstyled>

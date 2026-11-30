@@ -6,8 +6,11 @@ const variants = {
 };
 
 type ButtonProps = {
+  /** Куди веде кнопка */
   href: string;
+  /** Вигляд кнопки */
   variant?: keyof typeof variants;
+  /** Напис на кнопці */
   children: React.ReactNode;
 };
 
@@ -16,7 +19,7 @@ export function Button({ href, variant = "secondary", children }: ButtonProps) {
   return (
     <a
       href={href}
-      className={`inline-flex items-center rounded-control px-7 py-4 text-label font-semibold whitespace-nowrap transition duration-150 active:translate-y-px motion-reduce:transition-none md:text-body ${variants[variant]}`}
+      className={`inline-flex items-center rounded-control px-7 py-4 text-button whitespace-nowrap transition duration-150 active:translate-y-px motion-reduce:transition-none ${variants[variant]}`}
     >
       {children}
     </a>

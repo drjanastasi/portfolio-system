@@ -32,7 +32,7 @@ export default function Home() {
             AR<span className="text-accent">.</span>
           </a>
           <nav className="order-last w-full lg:order-0 lg:w-auto">
-            <ul className="flex gap-6 text-label font-medium md:gap-10 md:text-body">
+            <ul className="flex gap-6 text-nav md:gap-10">
               {navLinks.map((link, index) => (
                 <li key={link.label}>
                   <a href={link.href} className={index === 0 ? "text-ink" : "text-ink-muted"}>
@@ -46,7 +46,7 @@ export default function Home() {
             {/* PL та UA поки не клікаються: перекладів ще немає */}
             <ul
               aria-label="Language"
-              className="flex gap-4 text-label leading-normal font-semibold tracking-lang text-ink-muted"
+              className="flex gap-4 text-body font-semibold text-ink-muted"
             >
               <li aria-current="true" className="text-accent underline">
                 EN
@@ -61,7 +61,7 @@ export default function Home() {
         <main className="flex flex-col gap-10 xl:mt-6">
           <div className="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between xl:gap-8">
             <div className="flex shrink-0 flex-col items-start gap-8">
-              <p className="rounded-control border border-line bg-surface px-4 py-2 text-caption font-medium">
+              <p className="rounded-control border border-line bg-surface px-4 py-2 text-caption">
                 Open to full-time roles · Remote or hybrid in Poland
               </p>
               <h1 className="flex flex-col gap-4 font-display text-display uppercase md:gap-8">
@@ -71,7 +71,7 @@ export default function Home() {
                 </span>
               </h1>
             </div>
-            <div className="relative aspect-photo w-full max-w-media overflow-hidden rounded-card shadow-photo">
+            <div className="relative aspect-portrait w-full max-w-media overflow-hidden rounded-card shadow-photo">
               <Image
                 src={photo}
                 alt="Anastasiia Romashchenko"
@@ -86,7 +86,7 @@ export default function Home() {
 
           <div className="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between xl:gap-8">
             <div className="flex max-w-intro flex-col items-start gap-8">
-              <p className="text-label leading-normal text-ink-muted md:text-body">
+              <p className="text-lead text-ink-muted">
                 Focused on{" "}
                 <strong className="font-semibold text-ink">e-commerce and mobile</strong>. I design
                 the path from the first click to the purchase — and the everyday flows people come
