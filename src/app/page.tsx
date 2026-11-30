@@ -46,7 +46,7 @@ export default function Home() {
             {/* PL та UA поки не клікаються: перекладів ще немає */}
             <ul
               aria-label="Language"
-              className="flex gap-4 text-label font-semibold tracking-lang text-ink-muted"
+              className="flex gap-4 text-label leading-normal font-semibold tracking-lang text-ink-muted"
             >
               <li aria-current="true" className="text-accent underline">
                 EN
@@ -86,7 +86,7 @@ export default function Home() {
 
           <div className="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between xl:gap-8">
             <div className="flex max-w-intro flex-col items-start gap-8">
-              <p className="text-label text-ink-muted md:text-body">
+              <p className="text-label leading-normal text-ink-muted md:text-body">
                 Focused on{" "}
                 <strong className="font-semibold text-ink">e-commerce and mobile</strong>. I design
                 the path from the first click to the purchase — and the everyday flows people come

@@ -18,7 +18,7 @@
   --text-lead: 2rem;
   --text-heading: 2.25rem;
   /* 96px на макеті 1440px, менше на вузьких екранах */
-  --text-display: clamp(2.25rem, 10.5vw, 6rem);
+  --text-display: clamp(2.25rem, 10.5vw, 5.3333rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 700;
@@ -44,7 +44,8 @@
 /* Дві колонки: заголовок зменшується разом з екраном, щоб фото вміщалося */
 @media (min-width: 80rem) {
   :root {
-    --text-display: min(6.65vw, 6rem);
+    /* 85px на 1280px (як до переходу на дві колонки), 96px від 1440px */
+    --text-display: min(6.6667vw, 6rem);
   }
 }
 
@@ -69,6 +70,8 @@
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    /* У макеті висота рядка Auto; 1.5 задано лише там, де вона є в макеті */
+    line-height: normal;
   }
 
   :focus-visible {
