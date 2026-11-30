@@ -54,7 +54,9 @@ export default function Home() {
               <li>PL</li>
               <li>UA</li>
             </ul>
-            <Button href="#contact">Let’s talk</Button>
+            <Button href="#contact" size="lg">
+              Let’s talk
+            </Button>
           </div>
         </header>
 
@@ -93,10 +95,12 @@ export default function Home() {
                 back to.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Button href="#work" variant="primary">
+                <Button href="#work" variant="primary" size="lg">
                   View case studies
                 </Button>
-                <Button href="#cv">Download CV</Button>
+                <Button href="#cv" size="lg">
+                  Download CV
+                </Button>
               </div>
             </div>
             <section id="work" className="flex w-full max-w-media flex-col gap-2 xl:shrink-0">
